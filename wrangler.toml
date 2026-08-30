@@ -1,0 +1,21 @@
+name = "atencion-medica-ia"
+main = ".output/server/index.mjs"
+compatibility_date = "2025-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+# ============================================================
+# Base de datos D1 (crea el recurso y pega el ID):
+#   wrangler d1 create atencion-medica-db
+#   wrangler d1 migrations apply atencion-medica-db --remote
+# ============================================================
+[[d1_databases]]
+binding = "DB"
+database_name = "atencion-medica-db"
+database_id = "aa786c91-f586-4eb1-8974-b48425dd6862"
+migrations_dir = "db/migrations"
+
+# ============================================================
+# Workers AI (modelos LLM para los agentes)
+# ============================================================
+[ai]
+binding = "AI"
